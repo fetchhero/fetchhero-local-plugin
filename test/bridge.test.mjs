@@ -201,4 +201,10 @@ test("all platform manifests parse as valid JSON and reference bridge.mjs cleanl
   assert.deepEqual(claudeMcp.mcpServers.fetchhero.args, [
     "${CLAUDE_PLUGIN_ROOT}/bridge.mjs",
   ]);
+
+  const mcpbManifest = JSON.parse(
+    readFileSync(resolve(REPO_ROOT, "mcpb/manifest.json"), "utf8")
+  );
+  assert.equal(mcpbManifest.tools_generated, true);
+  assert.equal(mcpbManifest.tools, undefined);
 });

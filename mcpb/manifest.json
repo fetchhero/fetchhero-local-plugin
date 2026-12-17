@@ -29,28 +29,7 @@
       }
     }
   },
-  "tools": [
-    {
-      "name": "search",
-      "description": "Search authorized local documents and return ranked passages with filenames and paths."
-    },
-    {
-      "name": "search_document",
-      "description": "Search indexed passages within a single authorized document by document_id."
-    },
-    {
-      "name": "get_context",
-      "description": "Read an indexed anchor chunk and neighboring passages in document order."
-    },
-    {
-      "name": "first",
-      "description": "Read the opening indexed passages of an authorized document in document order."
-    },
-    {
-      "name": "get_index_status",
-      "description": "Check aggregate library indexing health, activity, and coverage."
-    }
-  ],
+  "tools_generated": true,
   "keywords": [
     "fetchhero",
     "documents",
