@@ -1,0 +1,47 @@
+name: Release Claude Desktop MCPB
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-mcpb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run bridge tests
+        run: node --test
+
+      - name: Stage and pack MCPB bundle
+        run: |
+          mkdir -p dist/mcpb-stage/assets
+          cp mcpb/manifest.json dist/mcpb-stage/manifest.json
+          cp bridge.mjs dist/mcpb-stage/bridge.mjs
+          cp assets/icon.png dist/mcpb-stage/assets/icon.png
+          cp LICENSE dist/mcpb-stage/LICENSE
+          (cd dist/mcpb-stage && zip -r ../fetchhero-claude-desktop.mcpb .)
+
+      - name: Upload MCPB build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fetchhero-claude-desktop-mcpb
+          path: dist/fetchhero-claude-desktop.mcpb
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/fetchhero-claude-desktop.mcpb
+          generate_release_notes: true

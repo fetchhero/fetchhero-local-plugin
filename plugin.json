@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fetchhero",
+  "version": "1.0.0",
+  "description": "Search and read passages from your local FetchHero document library on macOS without uploading your files to the cloud.",
+  "author": {
+    "name": "FetchHero",
+    "email": "support@fetchhero.ai",
+    "url": "https://fetchhero.ai"
+  },
+  "homepage": "https://fetchhero.ai",
+  "repository": "https://github.com/fetchhero/fetchhero-local-plugin",
+  "license": "MIT",
+  "keywords": [
+    "fetchhero",
+    "documents",
+    "pdf",
+    "ocr",
+    "local-search",
+    "macos",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FetchHero",
+        "shortDescription": "Search your local Mac documents via FetchHero",
+        "longDescription": "Connect ChatGPT Desktop and Codex to your locally indexed FetchHero document library on macOS. Search PDFs, Office files, images, and notes on your Mac with read-only citations.",
+        "developerName": "FetchHero",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "websiteURL": "https://fetchhero.ai",
+        "privacyPolicyURL": "https://fetchhero.ai/#security",
+        "termsOfServiceURL": "https://fetchhero.ai",
+        "defaultPrompt": [
+          "Search my FetchHero library for my latest insurance policy details.",
+          "Check my FetchHero index status and report how much of my library is indexed."
+        ],
+        "brandColor": "#F97316",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

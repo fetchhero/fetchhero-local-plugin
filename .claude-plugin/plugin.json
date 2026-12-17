@@ -1,0 +1,30 @@
+{
+  "name": "fetchhero",
+  "displayName": "FetchHero",
+  "version": "1.0.0",
+  "description": "Search and read passages from your locally indexed FetchHero document library on macOS over a read-only localhost MCP bridge.",
+  "author": {
+    "name": "FetchHero",
+    "email": "support@fetchhero.ai",
+    "url": "https://fetchhero.ai"
+  },
+  "homepage": "https://fetchhero.ai",
+  "repository": "https://github.com/fetchhero/fetchhero-local-plugin",
+  "license": "MIT",
+  "keywords": [
+    "fetchhero",
+    "documents",
+    "pdf",
+    "ocr",
+    "local-search",
+    "macos"
+  ],
+  "userConfig": {
+    "fetchhero_mcp_token": {
+      "type": "string",
+      "title": "FetchHero MCP Token",
+      "description": "One-time client token issued in FetchHero Settings → AI Assistants",
+      "sensitive": true
+    }
+  }
+}

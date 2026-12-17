@@ -1,0 +1,19 @@
+{
+  "name": "fetchhero-marketplace",
+  "owner": {
+    "name": "FetchHero",
+    "email": "support@fetchhero.ai"
+  },
+  "metadata": {
+    "description": "Official local MCP plugin and skills for FetchHero on macOS.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "fetchhero",
+      "source": "./",
+      "description": "Search and read passages from your locally indexed FetchHero document library on macOS.",
+      "version": "1.0.0"
+    }
+  ]
+}

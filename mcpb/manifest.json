@@ -1,0 +1,80 @@
+{
+  "manifest_version": "0.3",
+  "name": "fetchhero",
+  "display_name": "FetchHero",
+  "version": "1.0.0",
+  "description": "Search and read passages from your locally indexed FetchHero document library on macOS.",
+  "long_description": "Connect Claude Desktop to your locally running FetchHero app on macOS. Search PDFs, Office files, images, and text documents indexed on-device over a private localhost MCP server with read-only citations.",
+  "author": {
+    "name": "FetchHero",
+    "email": "support@fetchhero.ai",
+    "url": "https://fetchhero.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fetchhero/fetchhero-local-plugin.git"
+  },
+  "homepage": "https://fetchhero.ai",
+  "documentation": "https://github.com/fetchhero/fetchhero-local-plugin#readme",
+  "support": "https://github.com/fetchhero/fetchhero-local-plugin/issues",
+  "icon": "assets/icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "bridge.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bridge.mjs"],
+      "env": {
+        "FETCHHERO_MCP_TOKEN": "${user_config.fetchhero_mcp_token}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search authorized local documents and return ranked passages with filenames and paths."
+    },
+    {
+      "name": "search_document",
+      "description": "Search indexed passages within a single authorized document by document_id."
+    },
+    {
+      "name": "get_context",
+      "description": "Read an indexed anchor chunk and neighboring passages in document order."
+    },
+    {
+      "name": "first",
+      "description": "Read the opening indexed passages of an authorized document in document order."
+    },
+    {
+      "name": "get_index_status",
+      "description": "Check aggregate library indexing health, activity, and coverage."
+    }
+  ],
+  "keywords": [
+    "fetchhero",
+    "documents",
+    "pdf",
+    "ocr",
+    "local-search",
+    "macos"
+  ],
+  "license": "MIT",
+  "privacy_policies": ["https://fetchhero.ai/#security"],
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["darwin"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "fetchhero_mcp_token": {
+      "type": "string",
+      "title": "FetchHero MCP Token",
+      "description": "One-time client token issued in FetchHero Settings → AI Assistants",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

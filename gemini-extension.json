@@ -1,0 +1,21 @@
+{
+  "name": "fetchhero",
+  "version": "1.0.0",
+  "description": "Search and read passages from your locally indexed FetchHero document library on macOS.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "FetchHero MCP Token",
+      "description": "One-time client token issued in FetchHero Settings → AI Assistants",
+      "envVar": "FETCHHERO_MCP_TOKEN",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "fetchhero": {
+      "command": "node",
+      "args": ["${extensionPath}${/}bridge.mjs"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

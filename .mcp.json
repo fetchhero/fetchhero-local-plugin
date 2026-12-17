@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fetchhero": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bridge.mjs"],
+      "env": {
+        "FETCHHERO_MCP_TOKEN": "${user_config.fetchhero_mcp_token}"
+      }
+    }
+  }
+}
